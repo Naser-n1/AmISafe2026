@@ -45,7 +45,7 @@ BANNER_LINES = [
     r" / _ \| |\/| || |\___ \ / _` || |_ / _ \ ",
     r"/ ___ \ |  | || | ___) | (_| ||  _|  __/ ",
     r"/_/   \_\_|  |_|___|____/ \__,_||_|  \___|",
-    "  2 0 2 6  —  Are You Safe From Zero-Days?",
+    "  2 0 2 6  —  A quick security check for vibe-coded apps",
     "",
 ]
 
