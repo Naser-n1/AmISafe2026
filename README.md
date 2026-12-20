@@ -12,29 +12,19 @@ You built something fast with AI and want to know if it's exposed. AmISafe catch
 
 ## Install
 
-**Linux / Mac**
-```bash
-pip install AmISafe2026
-```
+Needs Python 3.10+. These steps are for Linux, Mac and WSL; on Windows PowerShell use the same commands, but activate with `.venv\Scripts\Activate.ps1`.
 
-If you get an "externally managed" error:
-```bash
-pipx install AmISafe2026
-```
-
-**Windows (PowerShell)**
-```powershell
-pip install AmISafe2026
-```
-
-**From source**
 ```bash
 git clone https://github.com/Naser-n1/AmISafe2026
 cd AmISafe2026
+python3 -m venv .venv
+source .venv/bin/activate
 pip install .
 ```
 
-Python 3.10+. Works fully offline after install.
+The virtual environment (`.venv`) keeps the install self-contained and avoids the "externally managed environment" error on Ubuntu, Debian and recent macOS. Re-run `source .venv/bin/activate` whenever you open a new terminal.
+
+Works fully offline after install.
 
 ---
 
@@ -99,7 +89,7 @@ amisafe --sync-kev    # refresh CISA KEV flags only (~30s)
 
 ## Legal
 
-Only scan sites you own or have written permission to test. The CLI asks you to confirm before scanning anything but localhost; in scripts or CI pass `--i-have-permission`.
+Only scan sites you own or have written permission to test.
 
 ```
 MIT License — Copyright (c) 2026 Naser-n1
