@@ -6,7 +6,7 @@ You built something fast with AI and want to know if it's exposed. AmISafe catch
 
 > A lightweight scanner. Not a replacement for security expertise — but a solid first check before you go live.
 
-11,575 CVEs from NVD pre-bundled. 
+11,575 CVEs pre-bundled (NVD + Nuclei templates). No API keys, no nmap, no sqlmap, no Burp.
 
 ---
 
@@ -68,9 +68,9 @@ amisafe https://yoursite.com --oob xyz.oast.fun          # blind SSRF with your 
 
 **CVE matching against your stack:**
 - Fingerprints your server, framework, and tech versions
-- Cross-references against 11,575 CVEs from NVD (CVSS ≥ 9.0)
+- Cross-references against 11,575 bundled CVEs: 11,120 from NVD (CVSS ≥ 9.0, plus a few actively exploited ones below that) and 455 from Nuclei templates
 - Flags 156 CISA KEV entries — these are actively exploited right now
-- Two-tier QoD scoring (same method as OpenVAS) — no guesses
+- Two-tier confidence scoring, modelled on OpenVAS's QoD idea — a CVE is only reported as confirmed if a live probe backs it up
 
 ---
 
@@ -99,7 +99,7 @@ amisafe --sync-kev    # refresh CISA KEV flags only (~30s)
 
 ## Legal
 
-Only scan sites you own or have written permission to test.
+Only scan sites you own or have written permission to test. The CLI asks you to confirm before scanning anything but localhost; in scripts or CI pass `--i-have-permission`.
 
 ```
 MIT License — Copyright (c) 2026 Naser-n1
