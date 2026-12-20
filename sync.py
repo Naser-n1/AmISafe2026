@@ -2,7 +2,7 @@
 """
 NVD Sync — downloads ALL 2026 CRITICAL CVEs from NIST National Vulnerability Database.
 Run once at install, then `python3 sync.py` anytime to refresh.
-Saves to cve_hunter/data/cve_2026_full.json (~8000 CVEs).
+Saves to amisafe/data/cve_2026_full.json (~8000 CVEs).
 """
 import json
 import os
@@ -13,8 +13,8 @@ import requests
 
 NVD_API   = "https://services.nvd.nist.gov/rest/json/cves/2.0"
 KEV_URL   = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
-OUT_FILE  = os.path.join(os.path.dirname(__file__), "cve_hunter", "data", "cve_2026_full.json")
-META_FILE = os.path.join(os.path.dirname(__file__), "cve_hunter", "data", "db_meta.json")
+OUT_FILE  = os.path.join(os.path.dirname(__file__), "amisafe", "data", "cve_2026_full.json")
+META_FILE = os.path.join(os.path.dirname(__file__), "amisafe", "data", "db_meta.json")
 PAGE_SIZE = 2000
 DELAY     = 6  # seconds between requests (no API key = 5 req/30s)
 
@@ -77,7 +77,6 @@ def parse_cve(item: dict, kev_ids: set) -> dict:
 
     refs = [r.get("url", "") for r in cve.get("references", [])[:3]]
 
-    # Extract CPE / affected products
     configs = cve.get("configurations", [])
     products    = []   # full "vendor product version" strings
     cpe_vendors  = []  # just vendor slugs
@@ -107,7 +106,6 @@ def parse_cve(item: dict, kev_ids: set) -> dict:
     cpe_vendors  = list(dict.fromkeys(cpe_vendors))[:8]
     cpe_products = list(dict.fromkeys(cpe_products))[:8]
 
-    # Version ranges from versionStartIncluding / versionEndExcluding
     ver_ranges = []
     for cfg in configs:
         for node in cfg.get("nodes", []):
@@ -202,7 +200,6 @@ def run_sync(api_key=None):
     all_cves = []
     MIN_CVSS = 9.0  # only keep CRITICAL (CVSS >= 9.0)
 
-    # Fetch month-by-month to stay under NVD's 120-day window limit
     months = [
         ("2026-01-01T00:00:00.000", "2026-02-28T23:59:59.999"),
         ("2026-03-01T00:00:00.000", "2026-04-30T23:59:59.999"),
@@ -238,7 +235,6 @@ def run_sync(api_key=None):
             if not vulns:
                 break
 
-            # Filter to CRITICAL (CVSS >= 9.0) locally
             batch = [parse_cve(v, kev_ids) for v in vulns]
             critical = [c for c in batch if c.get("cvss", 0) >= MIN_CVSS]
             all_cves.extend(critical)
@@ -250,13 +246,11 @@ def run_sync(api_key=None):
 
             time.sleep(delay)
 
-    # Deduplicate by CVE ID
     seen = {}
     for c in all_cves:
         seen[c["id"]] = c
     all_cves = sorted(seen.values(), key=lambda x: x.get("cvss", 0), reverse=True)
 
-    # Save
     os.makedirs(os.path.dirname(OUT_FILE), exist_ok=True)
     with open(OUT_FILE, "w") as f:
         json.dump(all_cves, f, indent=2)

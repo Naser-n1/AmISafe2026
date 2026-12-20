@@ -7,13 +7,14 @@
 ### Added
 - Permission prompt before scanning any non-localhost target, and an `--i-have-permission` flag for scripts.
 - `SECURITY.md`.
+- README install steps for Linux/WSL, macOS and Windows.
 
 ### Fixed
 - SSRF scanner could crash with `UnboundLocalError` (a local import shadowed `quote`).
 - Clean-scan message no longer says "You are 2026 safe!". It now says what was and wasn't checked.
-- README/DB docs: the bundle is 11,120 NVD + 455 Nuclei-template entries, not all CVSS >= 9.0 NVD.
+- DB docs: the bundle is 11,120 NVD + 455 Nuclei-template entries, not all CVSS >= 9.0 NVD.
 - `vuln_testbed.py` now binds to 127.0.0.1 instead of 0.0.0.0.
-- Stale DB test replaced with ones that match the real data.
+- Stale DB test replaced with ones that match the real data; CI now lints the whole repo and no longer ignores F823.
 
 ---
 
@@ -30,7 +31,7 @@
   - nginx-ui CVEs excluded when scanning nginx HTTP server
   - Net::Dropbear (Perl library) excluded from OpenSSH/SSH results
   - IBM DataStage / Dokploy / Portabase excluded from Redis results
-- **Version normalization** (`_normalize_version`):
+- **Version normalization**:
   - `OpenSSH_8.9p1` → `8.9.1` (OpenSSH patch notation)
   - `1:5.4.0` → `5.4.0` (Debian epoch prefix)
   - `8.0.32-community` → `8.0.32` (distro suffix stripping)

@@ -44,7 +44,6 @@ HOME = """
 </ul>
 """
 
-# ── GET: Error-based SQLi ─────────────────────────────────────────────────────
 @app.route("/sqli")
 def sqli():
     uid = request.args.get("id", "1")
@@ -57,11 +56,9 @@ def sqli():
     return f"<pre>Query: SELECT * FROM users WHERE id = {uid}\n\n{result}</pre>"
 
 
-# ── GET: Time-based blind SQLi ────────────────────────────────────────────────
 @app.route("/sqli_blind")
 def sqli_blind():
     uid = request.args.get("id", "1")
-    # Simulate: if payload contains SLEEP(N), actually sleep N seconds
     import re
     m = re.search(r'SLEEP\((\d+)\)', uid, re.I)
     if m:
@@ -75,14 +72,12 @@ def sqli_blind():
     return f"<p>Result: {result}</p>"
 
 
-# ── GET: Reflected XSS ────────────────────────────────────────────────────────
 @app.route("/xss")
 def xss():
     q = request.args.get("q", "")
     return f"<h2>Search: {q}</h2><p>No results.</p>"
 
 
-# ── GET: LFI / path traversal ────────────────────────────────────────────────
 @app.route("/lfi")
 def lfi():
     fname = request.args.get("file", "readme.txt")
@@ -98,14 +93,12 @@ def lfi():
     return f"<pre>{content}</pre>"
 
 
-# ── GET: SSTI ─────────────────────────────────────────────────────────────────
 @app.route("/ssti")
 def ssti():
     name = request.args.get("name", "world")
     return render_template_string(f"<h2>Hello, {name}!</h2>")
 
 
-# ── GET: SSRF (server actually fetches the URL) ───────────────────────────────
 @app.route("/ssrf")
 def ssrf():
     url = request.args.get("url", "")
@@ -119,7 +112,6 @@ def ssrf():
         return f"<pre>Error: {e}</pre>"
 
 
-# ── GET: CMDi ────────────────────────────────────────────────────────────────
 @app.route("/cmdi")
 def cmdi():
     host = request.args.get("cmd", "localhost")
@@ -157,14 +149,12 @@ def cmdi_form():
     """
 
 
-# ── GET: Open redirect ───────────────────────────────────────────────────────
 @app.route("/open_redirect")
 def open_redirect():
     dest = request.args.get("next", "/")
     return redirect(dest)
 
 
-# ── POST: Login form (SQLi + XSS) ────────────────────────────────────────────
 @app.route("/forms", methods=["GET", "POST"])
 def forms():
     result = ""
@@ -190,7 +180,6 @@ def forms():
     """
 
 
-# ── POST: Search form (XSS) ───────────────────────────────────────────────────
 @app.route("/search_form", methods=["GET", "POST"])
 def search_form():
     result = ""
@@ -207,7 +196,6 @@ def search_form():
     """
 
 
-# ── GET: Safe control ─────────────────────────────────────────────────────────
 @app.route("/safe")
 def safe():
     import html
@@ -221,7 +209,6 @@ def safe():
     return f"<pre>{result}</pre>"
 
 
-# ── Mock IMDS (for SSRF detection testing) ───────────────────────────────────
 @app.route("/mock_imds/latest/meta-data/instance-id")
 @app.route("/mock_imds/latest/meta-data/iam/security-credentials")
 @app.route("/mock_imds/<path:p>")
@@ -229,13 +216,11 @@ def mock_imds(p=""):
     return "ami-id: ami-0abc1234\ninstance-id: i-deadbeef\niam/security-credentials: MyRole"
 
 
-# ── SSRF that can reach mock IMDS ─────────────────────────────────────────────
 @app.route("/ssrf_internal")
 def ssrf_internal():
     url = request.args.get("url", "")
     if not url:
         return "Provide ?url=http://..."
-    # Replace real IMDS host with our mock so it's testable in WSL
     url_test = url.replace("169.254.169.254", "127.0.0.1:5000/mock_imds") \
                    .replace("metadata.google.internal", "127.0.0.1:5000/mock_imds")
     try:
@@ -246,8 +231,6 @@ def ssrf_internal():
         return f"<pre>Error: {e}</pre>"
 
 
-# ── Echo-only endpoint (NOT vulnerable to SSRF — just reflects the URL) ──────
-# Used to verify the scanner does NOT false-positive on response-change alone.
 @app.route("/echo_url")
 def echo_url():
     url = request.args.get("url", "")

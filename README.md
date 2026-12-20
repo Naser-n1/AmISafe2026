@@ -6,14 +6,25 @@ You built something fast with AI and want to know if it's exposed. AmISafe catch
 
 > A lightweight scanner. Not a replacement for security expertise — but a solid first check before you go live.
 
-11,575 CVEs pre-bundled (NVD + Nuclei templates). No API keys, no nmap, no sqlmap, no Burp.
+11,575 CVEs pre-bundled (NVD + Nuclei templates). 
 
 ---
 
 ## Install
 
-Needs Python 3.10+. These steps are for Linux, Mac and WSL; on Windows PowerShell use the same commands, but activate with `.venv\Scripts\Activate.ps1`.
+You need Python 3.10 or newer and git. AmISafe isn't on PyPI yet, so install it from source. It's tested on Ubuntu and WSL; the macOS and Windows steps use standard Python tooling.
 
+**Linux / WSL (Ubuntu, Debian)**
+```bash
+sudo apt update && sudo apt install -y git python3 python3-venv python3-pip
+git clone https://github.com/Naser-n1/AmISafe2026
+cd AmISafe2026
+python3 -m venv .venv
+source .venv/bin/activate
+pip install .
+```
+
+**macOS**
 ```bash
 git clone https://github.com/Naser-n1/AmISafe2026
 cd AmISafe2026
@@ -22,7 +33,17 @@ source .venv/bin/activate
 pip install .
 ```
 
-The virtual environment (`.venv`) keeps the install self-contained and avoids the "externally managed environment" error on Ubuntu, Debian and recent macOS. Re-run `source .venv/bin/activate` whenever you open a new terminal.
+**Windows (PowerShell)**
+```powershell
+git clone https://github.com/Naser-n1/AmISafe2026
+cd AmISafe2026
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install .
+```
+If PowerShell refuses to run the activate script, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once and try again.
+
+The `.venv` keeps the install self-contained and avoids the "externally managed environment" error on Ubuntu, Debian and recent macOS. Activate it again (the `activate` line) every time you open a new terminal.
 
 Works fully offline after install.
 
@@ -89,7 +110,7 @@ amisafe --sync-kev    # refresh CISA KEV flags only (~30s)
 
 ## Legal
 
-Only scan sites you own or have written permission to test.
+Only scan sites you own or have written permission to test. Before scanning anything but localhost, amisafe asks you to confirm that; in scripts or CI pass `--i-have-permission`.
 
 ```
 MIT License — Copyright (c) 2026 Naser-n1
