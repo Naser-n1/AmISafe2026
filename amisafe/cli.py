@@ -373,16 +373,18 @@ def _final_verdict(target: str, confirmed_counts: dict, web_expected: bool = Fal
             from rich.panel import Panel
             reporter.console.print(
                 Panel(
-                    f"\n  [bold green]You are 2026 safe![/bold green]\n\n"
-                    f"  No vulnerabilities confirmed on [bold]{target}[/bold].\n"
-                    f"  All probes returned clean.\n",
+                    f"\n  [bold green]Nothing confirmed on {target}.[/bold green]\n\n"
+                    f"  That means these probes found nothing, not that the site is safe.\n"
+                    f"  Auth logic, business logic and anything behind a login are not covered\n"
+                    f"  unless you passed --cookie or --login.\n",
                     border_style="green",
                     title="[bold green]AmISafe 2026 — VERDICT[/bold green]",
                     padding=(0, 2),
                 )
             )
         else:
-            print(f"\nYou are 2026 safe! No vulnerabilities confirmed on {target}.\n")
+            print(f"\nNothing confirmed on {target}. That means these probes found nothing, "
+                  f"not that the site is safe.\n")
     else:
         word = "Vulnerabilities" if total > 1 else "Vulnerability"
         lines = [f"\n  [bold red]{total} {word} Confirmed[/bold red]\n"]
@@ -473,6 +475,9 @@ def run():
                         help="Crawl the target after login: follow links, collect all URLs+params, "
                              "test each one through all attack phases.")
 
+    parser.add_argument("--i-have-permission", action="store_true", dest="permission",
+                        help="Confirm you own the target or have written permission to test it "
+                             "(required for non-interactive runs; skips the prompt)")
     args = parser.parse_args()
 
     if getattr(args, "stealth", False):
@@ -484,6 +489,33 @@ def run():
         _run_main(args)
     except KeyboardInterrupt:
         print("\n\n[!] Interrupted. Exiting cleanly.")
+        sys.exit(0)
+
+
+_LOOPBACK = {"localhost", "127.0.0.1", "::1", "0.0.0.0"}
+
+
+def _confirm_permission(args) -> None:
+    """Make the user say out loud that they're allowed to scan this.
+
+    This tool sends real attack payloads, so a banner alone isn't enough.
+    Loopback targets (your own machine, the bundled testbed) skip the prompt.
+    """
+    if getattr(args, "permission", False):
+        return
+    if args.target:
+        from urllib.parse import urlparse as _u
+        t = args.target if "://" in args.target else "//" + args.target
+        if (_u(t).hostname or "").lower() in _LOOPBACK:
+            return
+    if not sys.stdin.isatty():
+        print("\n[!] Refusing to scan without confirmation. This tool sends attack payloads.\n"
+              "    Re-run with --i-have-permission if you own the target or have written permission.",
+              file=sys.stderr)
+        sys.exit(2)
+    ans = input("  Do you own this target, or have written permission to test it? (yes/no): ")
+    if ans.strip().lower() not in ("y", "yes"):
+        print("\n  Okay, not scanning. Only test things you're allowed to test.\n")
         sys.exit(0)
 
 
@@ -531,6 +563,8 @@ def _run_main(args):
     if args.menu:
         _run_menu(full_db)
         return
+
+    _confirm_permission(args)
 
     _full_attack_url = None
     if args.nmap_xml:
