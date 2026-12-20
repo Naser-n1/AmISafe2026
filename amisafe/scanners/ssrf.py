@@ -120,7 +120,7 @@ def scan(url: str, post_data: dict = None, oob_server: str = None,
                     continue
 
                 body_stripped = body
-                for _variant in {payload, _html.escape(payload), _html.escape(payload, quote=False),  # noqa: F823
+                for _variant in {payload, _html.escape(payload), _html.escape(payload, quote=False),
                                  quote(payload, safe=""), quote_plus(payload),
                                  payload.replace("/", "\\/")}:
                     body_stripped = body_stripped.replace(_variant, "")
@@ -179,10 +179,8 @@ def scan(url: str, post_data: dict = None, oob_server: str = None,
                                         verify=False, allow_redirects=True)
                     throttle()
                     rhdrs = str(resp.headers)
-                    import html as _h
-                    from urllib.parse import quote, quote_plus
                     body_post = resp.text
-                    for _v in {payload, _h.escape(payload), _h.escape(payload, quote=False),
+                    for _v in {payload, _html.escape(payload), _html.escape(payload, quote=False),
                                 quote(payload, safe=""), quote_plus(payload)}:
                         body_post = body_post.replace(_v, "")
                     for indicator in INTERNAL_INDICATORS:
