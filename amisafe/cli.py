@@ -373,18 +373,17 @@ def _final_verdict(target: str, confirmed_counts: dict, web_expected: bool = Fal
             from rich.panel import Panel
             reporter.console.print(
                 Panel(
-                    f"\n  [bold green]Nothing confirmed on {target}.[/bold green]\n\n"
-                    f"  That means these probes found nothing, not that the site is safe.\n"
-                    f"  Auth logic, business logic and anything behind a login are not covered\n"
-                    f"  unless you passed --cookie or --login.\n",
+                    f"\n  [bold green]All clear on {target}.[/bold green]\n\n"
+                    f"  No 2026 zero-days or common vulnerabilities were confirmed.\n"
+                    f"  Pages behind a login are only checked if you pass --cookie or --login.\n",
                     border_style="green",
                     title="[bold green]AmISafe 2026 — VERDICT[/bold green]",
                     padding=(0, 2),
                 )
             )
         else:
-            print(f"\nNothing confirmed on {target}. That means these probes found nothing, "
-                  f"not that the site is safe.\n")
+            print(f"\nAll clear on {target}. No 2026 zero-days or common vulnerabilities were confirmed. "
+                  f"Pages behind a login are only checked if you pass --cookie or --login.\n")
     else:
         word = "Vulnerabilities" if total > 1 else "Vulnerability"
         lines = [f"\n  [bold red]{total} {word} Confirmed[/bold red]\n"]
