@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "AmISafe2026"
+version = "1.0.0"
+description = "AmISafe 2026 — Are you safe? 11,575 CVEs, 12-phase scanner. No API keys or nmap required"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = [
+    "cve", "vulnerability", "security", "scanner",
+    "penetration-testing", "bug-bounty", "nvd", "cisa-kev",
+    "zero-day", "pentesting", "offensive-security"
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Security",
+    "Topic :: Internet :: WWW/HTTP",
+    "Intended Audience :: Information Technology",
+    "Environment :: Console",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "rich>=13.0.0",
+    "packaging>=23.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.4.0",
+    "mypy>=1.8.0",
+]
+
+[project.scripts]
+amisafe = "amisafe.cli:run"
+
+[project.urls]
+Homepage    = "https://github.com/Naser-n1/AmISafe2026"
+Issues      = "https://github.com/Naser-n1/AmISafe2026/issues"
+Changelog   = "https://github.com/Naser-n1/AmISafe2026/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["amisafe*"]
+
+[tool.setuptools.package-data]
+"amisafe" = ["data/*.json", "data/db_meta.json", "data/payloads/*.txt", "data/payloads/*.json"]
+
+# ── Ruff (linter + formatter) ─────────────────────────────────────────────────
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501", "E701"]
+
+# ── Pytest ─────────────────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts   = "-v --tb=short"

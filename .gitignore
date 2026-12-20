@@ -1,0 +1,34 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.json.bak
+
+# Keep pre-bundled CVE data in the repo:
+# cve_hunter/data/cve_2026_full.json and cve_2026_curated.json are INTENTIONALLY tracked.
+# Only block user-generated scan outputs:
+cve_hunter_*.json
+cve_hunter_*.csv
+cve_hunter_*.html
+
+# Secrets + environment
+.env
+*.env
+.env.*
+
+# Scanner temp dirs
+/tmp/sqlmap_output/
+sqlmap_output/
+
+# macOS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp

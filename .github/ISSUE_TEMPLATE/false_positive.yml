@@ -1,0 +1,43 @@
+name: False Positive Report
+description: A CVE was matched that doesn't apply to the detected service
+labels: ["false-positive", "bug"]
+body:
+  - type: input
+    id: service_banner
+    attributes:
+      label: Service banner
+      description: The exact banner the tool detected
+      placeholder: "nginx/1.24.0 on port 80"
+    validations:
+      required: true
+
+  - type: input
+    id: cve_id
+    attributes:
+      label: CVE ID
+      placeholder: "CVE-2026-XXXXX"
+    validations:
+      required: true
+
+  - type: input
+    id: nvd_link
+    attributes:
+      label: NVD link
+      placeholder: "https://nvd.nist.gov/vuln/detail/CVE-2026-XXXXX"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Why is this a false positive?
+      description: What is the CVE actually about? Why doesn't it apply to the detected service?
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should the tool return instead?
+      placeholder: "Should return 0 results for this service"
