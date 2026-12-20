@@ -6,7 +6,7 @@ You built something fast with AI and want to know if it's exposed. AmISafe catch
 
 > A lightweight scanner. Not a replacement for security expertise — but a solid first check before you go live.
 
-11,575 CVEs from NVD pre-bundled. No API keys, no nmap, no sqlmap, no Burp.
+11,575 CVEs from NVD pre-bundled. 
 
 ---
 
