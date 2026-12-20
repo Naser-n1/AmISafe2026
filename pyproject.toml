@@ -12,7 +12,7 @@ requires-python = ">=3.10"
 keywords = [
     "cve", "vulnerability", "security", "scanner",
     "penetration-testing", "bug-bounty", "nvd", "cisa-kev",
-    "zero-day", "pentesting", "offensive-security"
+    "vibe-coding", "pentesting", "offensive-security"
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
