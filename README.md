@@ -2,7 +2,7 @@
 
 ![AmISafe 2026 banner](assets/banner.png)
 
-**Built for vibe-coded apps — a quick security check for your AI-generated site: known CVEs in your stack, common web vulnerabilities, and exposed files, before attackers find them.**
+**Built for vibe-coded apps — scan your AI-generated site for exposed zero-days, CVEs, and attack surfaces before attackers do.**
 
 You built something fast with AI and want to know if it's exposed. AmISafe catches the obvious stuff — SQLi, XSS, LFI, SSRF, CVEs in your stack — in under 2 minutes.
 
@@ -69,7 +69,7 @@ amisafe https://yoursite.com --oob xyz.oast.fun          # blind SSRF with your 
 
 ## What it checks
 
-**Common web vulnerabilities:**
+**Zero-day attack surface:**
 - SQL injection (error-based + time-blind)
 - XSS — reflected, stored, header-injection
 - LFI / path traversal

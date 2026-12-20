@@ -10,9 +10,8 @@
 - README install steps for Linux/WSL, macOS and Windows.
 
 ### Fixed
-- Dropped the "zero-days" wording from the banner, README and package keywords: the tool matches known CVEs and runs standard web checks, it doesn't discover zero-days.
 - SSRF scanner could crash with `UnboundLocalError` (a local import shadowed `quote`).
-- Clean-scan message no longer says "You are 2026 safe!". It now says what was and wasn't checked.
+- Clean-scan message no longer says "You are 2026 safe!". It now says nothing was confirmed and reminds you that pages behind a login need `--cookie` or `--login`.
 - DB docs: the bundle is 11,120 NVD + 455 Nuclei-template entries, not all CVSS >= 9.0 NVD.
 - `vuln_testbed.py` now binds to 127.0.0.1 instead of 0.0.0.0.
 - Stale DB test replaced with ones that match the real data; CI now lints the whole repo and no longer ignores F823.
